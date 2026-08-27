@@ -1,0 +1,31 @@
+{
+  "name": "recruitment-platform-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise Recruitment Management Platform Replacement",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:candidate\" \"npm run dev:hr\"",
+    "dev:api": "npm run dev --workspace=apps/api",
+    "dev:candidate": "npm run dev --workspace=apps/candidate-portal",
+    "dev:hr": "npm run dev --workspace=apps/hr-portal",
+    "build": "npm run build --workspaces",
+    "build:packages": "npm run build --workspace=packages/shared && npm run build --workspace=packages/ui",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "eslint . --ext .ts,.tsx",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md,css}\""
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.56.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "prettier": "^3.2.5",
+    "typescript": "^5.3.3"
+  }
+}

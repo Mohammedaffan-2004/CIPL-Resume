@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "declaration": true,
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "composite": true,
+    "incremental": true,
+    "baseUrl": ".",
+    "paths": {
+      "@recruitment/shared": ["packages/shared/src/index.ts"],
+      "@recruitment/shared/*": ["packages/shared/src/*"],
+      "@recruitment/ui": ["packages/ui/src/index.ts"],
+      "@recruitment/ui/*": ["packages/ui/src/*"]
+    }
+  }
+}
